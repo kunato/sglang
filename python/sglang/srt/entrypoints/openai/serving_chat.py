@@ -61,9 +61,7 @@ class OpenAIServingChat(OpenAIServingBase):
     ):
         super().__init__(tokenizer_manager)
         self.template_manager = template_manager
-        self.use_harmony = (
-            self.tokenizer_manager.model_config.hf_config.model_type == "gpt_oss"
-        )
+        self.use_harmony = False
 
         if self.use_harmony:
             from sglang.srt.function_call.harmony_tool_parser import (
